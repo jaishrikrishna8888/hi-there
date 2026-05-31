@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship Surprise</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;font-family:Segoe UI,sans-serif;
+background:linear-gradient(135deg,#ffd6ec,#e6d6ff,#d6f4ff);
+overflow:hidden;color:#333;
+}
+.page{
+display:none;height:100vh;width:100vw;
+justify-content:center;align-items:center;
+flex-direction:column;text-align:center;padding:20px;
+}
+.active{display:flex}
+.card{
+background:rgba(255,255,255,.85);
+padding:30px;border-radius:25px;
+max-width:700px;box-shadow:0 10px 30px rgba(0,0,0,.15);
+backdrop-filter:blur(10px);
+}
+h1,h2{margin:10px 0}
+button{
+border:none;padding:14px 26px;border-radius:50px;
+cursor:pointer;font-size:18px;margin:10px;
+transition:.25s;
+}
+.primary{background:#ff69b4;color:white}
+.secondary{background:#ddd}
+button:hover{transform:scale(1.05)}
+.heart{
+position:absolute;color:#ff6bb5;
+animation:float 10s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh)}
+to{transform:translateY(-120px)}
+}
+#noBtn{position:relative}
+#magicCircle{
+width:180px;height:180px;border-radius:50%;
+background:radial-gradient(circle,#fff,#ffb3d9);
+display:flex;align-items:center;justify-content:center;
+font-size:70px;cursor:pointer;
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+.certificate{
+background:#fffdf3;
+border:10px solid gold;
+padding:30px;border-radius:20px;
+max-width:800px;
+}
+#fingerprint{
+font-size:80px;
+}
+</style>
+</head>
+<body>
+
+<div id="p1" class="page active">
+<div class="card">
+<h1>💖 Heyy There, Handsome! 💖</h1>
+<p>Oops... Sorry 😳👉👈<br>I thought that was your name!</p>
+<button class="primary" onclick="showPage('p2')">Continue ➜</button>
+</div>
+</div>
+
+<div id="p2" class="page">
+<div class="card">
+<h1>🍦 Wait A Minute...</h1>
+<p>Wouldn't it be amazing if I could guess your name? 😏💖</p>
+<p>If I guess it correctly... you have to treat me to an ice cream! 🍨</p>
+<button class="primary" onclick="agree()">OKAY!</button>
+<button class="secondary" id="noBtn">NOPE!</button>
+<p id="funny"></p>
+</div>
+</div>
+
+<div id="p3" class="page">
+<div class="card">
+<h1>🔮 Analyzing cosmic friendship signals...</h1>
+<p id="loading"></p>
+</div>
+</div>
+
+<div id="p4" class="page">
+<div class="card">
+<h1>🪄 Magic Time!</h1>
+<h2>Place your index finger here 👇</h2>
+<div id="magicCircle">👆</div>
+<p>Hold for 3 seconds...</p>
+</div>
+</div>
+
+<div id="p5" class="page">
+<div class="certificate">
+<h1>🏅 FRIENDS FOREVER CERTIFICATE 🏅</h1>
+<p>This officially certifies that</p>
+<h2>ROHIT 💖</h2>
+<p>has been permanently enrolled in the</p>
+<h2>Friends Forever Club 🤝✨</h2>
+<p>No refunds. No cancellations. No escaping. 😌</p>
+<div id="fingerprint">🖐️</div>
+<p>Signed, Your New Best Friend 💌</p>
+<button class="primary" onclick="finish()">🍦 Claim My Friendship & Ice Cream</button>
+</div>
+</div>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+const msgs=[
+"Nice try 😜",
+"You can't escape destiny 💘",
+"Friendship is inevitable 😎",
+"The universe has decided 🌎✨"
+];
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+const x=Math.random()*300-150;
+const y=Math.random()*300-150;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+document.getElementById("funny").innerText=msgs[Math.floor(Math.random()*msgs.length)];
+});
+
+function agree(){
+alert("I knew you'd agree 😌💖\nYou had to... because I already know it's you!");
+showPage("p3");
+
+const text=[
+"✨ Reading friendship frequencies...",
+"💫 Calculating awesomeness level...",
+"🎩 Preparing reveal..."
+];
+let i=0;
+const load=document.getElementById("loading");
+const inter=setInterval(()=>{
+if(i<text.length){load.innerHTML+=text[i]+"<br>";i++;}
+else{
+clearInterval(inter);
+setTimeout(()=>{
+document.querySelector("#p3 .card").innerHTML=`
+<h1>ROHIT 😎✨</h1>
+<p>Shocked? 😏</p>
+<p>Now let me show you a magic trick! 🎩✨</p>
+<button class='primary' onclick="showPage('p4')">Show Me The Magic ✨</button>`;
+},800);
+}
+},900);
+}
+
+let timer;
+const circle=document.getElementById("magicCircle");
+
+circle.addEventListener("mousedown",startHold);
+circle.addEventListener("touchstart",startHold);
+
+function startHold(){
+timer=setTimeout(()=>{
+showPage("p5");
+createConfetti();
+},3000);
+}
+
+circle.addEventListener("mouseup",()=>clearTimeout(timer));
+circle.addEventListener("mouseleave",()=>clearTimeout(timer));
+circle.addEventListener("touchend",()=>clearTimeout(timer));
+
+function finish(){
+alert("🎉 Friendship unlocked successfully! 💖🍦\nNow go buy that ice cream 😋✨");
+}
+
+function createConfetti(){
+for(let i=0;i<100;i++){
+const d=document.createElement("div");
+d.innerHTML=["💖","✨","🎉","🌸"][Math.floor(Math.random()*4)];
+d.style.position="absolute";
+d.style.left=Math.random()*100+"vw";
+d.style.top="-20px";
+d.style.fontSize=(20+Math.random()*20)+"px";
+d.style.transition="4s linear";
+document.body.appendChild(d);
+setTimeout(()=>{
+d.style.transform=`translateY(110vh) rotate(${Math.random()*720}deg)`;
+},50);
+}
+}
+
+for(let i=0;i<30;i++){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(6+Math.random()*8)+"s";
+document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
